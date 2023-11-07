@@ -5,4 +5,6 @@
 | dilithium   |                          |          |       |          |       |          |
 | sphincsplus |                          |          |       |          |       |          |
 
+hello[^1]
+
 [^1]: https://dev.gnupg.org/T6637 and https://github.com/pqc-thunderbird/libgcrypt/issues/24
