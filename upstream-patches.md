@@ -1,5 +1,5 @@
 | branch      | patch                    | feedback | patch | feedback | patch | feedback |
-| ----        | ----                     | ----     | ----  | ----     | ---   |          |
+| ----        | ----                     | ----     | ----  | ----     | ---   |  ---        |
 | kyber       | patch-mlkem-01, 04.10.23 | [^1]     |       |          |       |          |
 | kmac        | patch-mlkem-01, 04.10.23 | [^1]     |       |          |       |          |
 | dilithium   |                          |          |       |          |       |          |
