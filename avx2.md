@@ -14,3 +14,5 @@ gcry_mldsa_polyvec *rowbuf_alloc = xmalloc(2 * params->l * sizeof(gcry_mldsa_pol
 gcry_mldsa_polyvec *rowbuf = (gcry_mldsa_polyvec*)((uintptr_t)rowbuf_alloc + (128 - ((uintptr_t)rowbuf_alloc % 128))); // pointer to aligned memory
 xfree(rowbuf_alloc);
 ```
+
+Note: probably have to adjust pointer arithmetic s.t. arithmetic on `polyvecl*` works, e.g. `buf + 1` has to be computed differently when it's not an array of size `sizeof(polyvecl)` 
