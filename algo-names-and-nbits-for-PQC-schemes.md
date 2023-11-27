@@ -15,3 +15,10 @@ We are using the following algo/parameter/nbits scheme
 | SLH-DSA-SHA2-128s  | slh_dsa_sha2_s         | 192             |
 | ...                | ...                    | ...             |
 | SLH-DSA-SHAKE-256f | slh_dsa_sha2_f         | 256             |
+
+
+## Reference implementation
+
+### SPHINCS⁺ 
+
+Scott Fluhrer 2023-11-23 on pqc-forum@list.hist.gov: "The implementation that matches the draft FIPS 205 is in the consistent-basew branch."
