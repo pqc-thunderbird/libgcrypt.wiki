@@ -3,7 +3,11 @@
 ## Branches
 
 * dilithium
+  * updated by dilithium_avx2
 * kyber
+  * updated by kyber-avx2
+* sphincsplus
+  * updated by sphincsplus_avx2
 * kmac
 * (pqc-common) (not used any more)
 
