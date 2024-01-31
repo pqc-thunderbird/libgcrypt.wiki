@@ -27,6 +27,17 @@ To build libgcrypt, we need to provide the path to the installed libgpg-error as
 
 ``` 
 
+## Running tests
+
+The following tests for the PQC schemes in Libgcrypt can be executed:
+
+```
+cd tests
+./t-mldsa
+./t-mlkem
+./t-slhdsa
+```
+
 ### Troubleshooting
 
 The following error might occur when building Libgcrypt:
