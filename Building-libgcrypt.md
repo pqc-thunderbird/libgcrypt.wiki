@@ -1,38 +1,59 @@
-# Development
+# Building and testing Libgcrypt
 
-## Branches
+## Branch
 
-* dilithium
-  * updated by dilithium_avx2
-* kyber
-  * updated by kyber-avx2
-* sphincsplus
-  * updated by sphincsplus_avx2
-* kmac
-* (pqc-common) (not used any more)
+The branch containing the latest development status of all PQC schemes is `all-pqc`.
 
-## Coding Guidlines
-
-The coding guidelines applying to libgcrypt can be found at `gnupg/doc/HACKING` (gnupg repo).
 
 # Building the library
+
+## Building the prerequisites
 ```
-git clone https://dev.gnupg.org/source/libgcrypt.git
 git clone https://dev.gnupg.org/source/libgpg-error.git
 ``` 
 
-use `autogen.sh` or `configure` to configure both libraries
-
-building libgpg-error:
+Building libgpg-error:
 ``` 
+cd libgpg-error
 ./configure --enable-maintainer-mode --prefix=/opt/libgpg-error --enable-install-gpg-error-config
+make install
 ``` 
 
-to build libgcrypt, we need to provide the path to libgpg-error as follows
+## Building Libgcrypt
+
+To build libgcrypt, we need to provide the path to the installed libgpg-error as follows:
 ``` 
-./configure --enable-maintainer-mode --with-libgpg-error-prefix=/opt/libgpg-error
+./configure --enable-maintainer-mode --prefix=/opt/libgcrypt-pqc --with-libgpg-error-prefix=/opt/libgpg-error
 
 ``` 
+
+### Troubleshooting
+
+The following error might occur when building Libgcrypt:
+
+```
+for file in gcrypt.texi ; do \
+              ./yat2m -I . --release "Libgcrypt 1.11.0" --source "Libgcrypt" --store \
+          `test -f '$file' || echo './'`$file ; done
+yat2m: can't open include file './version.texi': No such file or directory
+make[3]: *** [Makefile:933: yat2m-stamp] Fehler 1
+```
+
+This can be fixed by running
+```
+touch doc/version.texi
+```
+and then again `make`. Maybe it is the problem described [here](https://lists.gnupg.org/pipermail/gnupg-devel/2018-April/033612.html).
+
+### Building without AVX2 support
+
+In order to build the library without AVX2 support, provide the argument `--disable-avx2-support` to the `configure` script.
+
+# For Developers
+
+## Coding Guidelines
+
+The coding guidelines applying to libgcrypt can be found at `gnupg/doc/HACKING` (gnupg repo).
 
 ## Build debug version
 ```
@@ -41,7 +62,7 @@ to build libgcrypt, we need to provide the path to libgpg-error as follows
 
 ## Adding source files
 
-For kyber the additions described in the following subsection where made to add source files for compilation. Most importantly, note that it is not sufficient to run `./configure` after build system files have been updated. Before, also
+For Kyber the additions described in the following subsection where made to add source files for compilation. Most importantly, note that it is not sufficient to run `./configure` after build system files have been updated. Before, also
 ```
 ./autogen.sh
 ``` 
@@ -111,28 +132,10 @@ In this file new test binaries have to be registered.
 
 ### Exporting Symbols
 
-In order for newly defined symbols to be visible for client applications, they have to be registered in 
+In order for newly defined symbols to be visible for client applications, they have to be registered in
 
 * src/libgcrypt.def (Windows)
 * src/libgcrypt.vers (Unix?)
-
-## Troubleshooting
-
-problem when building libcrypt:
-
-```
-for file in gcrypt.texi ; do \
-              ./yat2m -I . --release "Libgcrypt 1.11.0" --source "Libgcrypt" --store \
-          `test -f '$file' || echo './'`$file ; done
-yat2m: can't open include file './version.texi': No such file or directory
-make[3]: *** [Makefile:933: yat2m-stamp] Fehler 1
-```
-
-This can be fixed by running 
-```
-touch doc/version.texi
-```
-and then again `make`. Maybe it is the problem described [here](https://lists.gnupg.org/pipermail/gnupg-devel/2018-April/033612.html)
 
 # Further reading
 
